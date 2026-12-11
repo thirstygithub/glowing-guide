@@ -26,7 +26,7 @@
           var bar = document.getElementById("bar");
           var t = null;
           function go() {
-            f.src = pool[idx % pool.length];
+            f.src = pool[idx % pool.length] + "/hub/";
             bar.style.display = "none";
             clearTimeout(t);
             t = setTimeout(function () { bar.style.display = "block"; }, 9000);
