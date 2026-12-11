@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <foreignObject width="100%" height="100%">
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+      <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Mathematics</title>
+        <style>
+          html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0a0a0c;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+          iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+          #bar{position:fixed;top:0;left:0;right:0;z-index:20;display:none;padding:10px 14px;background:rgba(10,10,12,.92);color:#e8e8ec;font-size:13px;text-align:center;border-bottom:1px solid #23232a}
+          #bar button{margin-left:10px;padding:5px 12px;border-radius:7px;border:1px solid #3a3a44;background:#1b1b22;color:#e8e8ec;cursor:pointer;font:inherit}
+          #bar button:hover{border-color:#5a5a66}
+        </style>
+      </head>
+      <body>
+        <iframe id="f" allow="autoplay;fullscreen;clipboard-write;camera;microphone;display-capture;encrypted-media" title="study"></iframe>
+        <div id="bar">Having trouble connecting? <button id="next">Try the next mirror</button></div>
+        <script>
+          var pool = [
+            "https://mathematics.davidhargroveeducation.com",
+            "https://mathematics.sarahlawsonacademy.com"
+          ];
+          var idx = 0;
+          var f = document.getElementById("f");
+          var bar = document.getElementById("bar");
+          var t = null;
+          function go() {
+            f.src = pool[idx % pool.length];
+            bar.style.display = "none";
+            clearTimeout(t);
+            t = setTimeout(function () { bar.style.display = "block"; }, 9000);
+          }
+          f.addEventListener("load", function () { bar.style.display = "none"; });
+          document.getElementById("next").addEventListener("click", function () {
+            idx += 1;
+            go();
+          });
+          go();
+        </script>
+      </body>
+    </html>
+  </foreignObject>
+</svg>
